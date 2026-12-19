@@ -1,16 +1,16 @@
-
-
-
 # ProcessLens
 
-> **An AI-Assisted Platform for Discovering How Business Processes Really Work**  
-> *Combining deterministic process mining, predictive machine learning, and a mathematically audited multi-agent AI consensus committee.*
+Which steps slow a workflow down, and which open cases are likely to finish late? ProcessLens uses event logs to reconstruct the paths cases take, predict delays and explain potential bottlenecks in plain language.
 
----
+[Setup](#8-setup--installation) · [Run locally](#9-running-processlens) · [Architecture](#5-system-architecture)
+
+**Model comparison.** The evaluation used 654 snapshots of workflows in progress. Five-fold validation kept snapshots from each case together to prevent leakage. The tuned random forest achieved a holdout ROC-AUC of 0.826 against 0.792 for LightGBM. These scores measure how well the models rank delay risk. They do not measure time saved.
+
+**Try it.** Follow a case through the process map, inspect a slow transition and compare it with the predicted risk. Check the underlying event timestamps before acting on the generated explanation.
 
 ## 1. What is ProcessLens?
 
-**ProcessLens** is an enterprise-grade process intelligence platform designed to reconstruct, diagnose, and optimize real-world business workflows using event log data. 
+**ProcessLens** is an process intelligence platform designed to reconstruct, diagnose, and optimize real-world business workflows using event log data. 
 
 Rather than relying on outdated operational manuals or subjective interviews, ProcessLens ingests raw event timestamps to automatically discover the true paths cases follow in practice. It calculates exact handover wait times, identifies rework loops, trains machine-learning models to predict delay risks on in-flight open cases, and uses a specialized multi-agent AI committee to formulate verified, actionable recommendations.
 
@@ -519,7 +519,7 @@ ProcessLens incorporates an industry-grade machine learning architecture specifi
 
 ### 12.1 Empirical Benchmark Results (5-Fold Stratified Group CV)
 
-Expanding from static single-milestone snapshots to **654 multi-prefix instances** ($k \ge 2$) alongside real-time system queue congestion (`wip_active_cases`) with strict 100% case-level group isolation (`StratifiedGroupKFold`) yielded a massive predictive breakthrough:
+Expanding from static single-milestone snapshots to **654 multi-prefix instances** ($k \ge 2$) alongside real-time system queue congestion (`wip_active_cases`) with strict 100% case-level group isolation (`StratifiedGroupKFold`) produced the following results.
 
 | Model Architecture | 5-Fold Group CV ROC-AUC | CV PR-AUC | Test Set ROC-AUC | Test Set PR-AUC | Optimal Decision Threshold |
 | :--- | :---: | :---: | :---: | :---: | :---: |
@@ -527,7 +527,7 @@ Expanding from static single-milestone snapshots to **654 multi-prefix instances
 | **LightGBM Classifier** | **0.7825 ± 0.0100** | **0.6014** | **0.7918** | **0.5972** | **0.10** |
 | *Prior Single-Snapshot Baseline* | *0.6279* | *~0.42* | *0.5926 – 0.6052* | *0.4203* | *0.19 (Balanced)* |
 
-*Both models achieved industry-grade $\ge 0.79$ Test ROC-AUC without target leakage, with Tuned Random Forest taking the lead at **0.8259**.*
+*Both models achieved $\ge 0.79$ Test ROC-AUC without target leakage, with Tuned Random Forest taking the lead at **0.8259**.*
 
 ### 12.2 Calibrated Operating Thresholds (Part 2)
 
